@@ -1,6 +1,6 @@
 name,nice_name,node_id,processor,opd_address,opd_always_on,child
 c3,C3,0x1,octavo,0x0,false,
-battery_1,Battery 1,0x4,mcxn,0x18,true,
+battery_1,Battery 1,0x4,stm32,0x18,true,
 solar_1,Solar 1,0x0C,mcxn,0x0,false,
 solar_2,Solar 2,0x10,mcxn,0x0,false,
 solar_3,Solar 3,0x14,mcxn,0x0,false,
