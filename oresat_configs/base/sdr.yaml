@@ -310,11 +310,83 @@ objects:
     description: no clue
     access_type: wo
 
+  - index: 0x400D
+    name: schedule_data
+    object_type: record
+    description: schedule data
+    subindexes:
+      - subindex: 0x1
+        name: beacon_enable
+        data_type: bool
+        description: beacon enable
+        access_type: rw
+      - subindex: 0x2
+        name: beacon_period_ms
+        data_type: uint32
+        description: beacon period in milisec
+        access_type: rw
+      - subindex: 0x3
+        name: beacon_count
+        data_type: uint16
+        description: beacon count
+        access_type: rw
+      - subindex: 0x4
+        name: data_repeat
+        data_type: uint16
+        description: data repeat per flush
+        access_type: rw
+      - subindex: 0x5
+        name: beacons_sent
+        data_type: uint32
+        description: beacons sent
+        access_type: ro
+      - subindex: 0x6
+        name: data_frames_sent
+        data_type: uint32
+        description: data_frames_sent
+        access_type: rw
+      - subindex: 0x7
+        name: idle_frames_sent
+        data_type: uint32
+        description: idle frames
+        access_type: ro
+      - subindex: 0x8
+        name: data_backlog_frames
+        data_type: uint32
+        description: data backlog frames
+        access_type: rw
+
   - index: 0x400E
     name: sdo_block_size
     data_type: uint8
     description: sdo_block_size
     access_type: rw
+
+  - index: 0x400F
+    name: framing
+    object_type: record
+    description: framing
+    subindexes:
+      - subindex: 0x1
+        name: enabled
+        data_type: bool
+        description: enabled
+        access_type: rw
+      - subindex: 0x2
+        name: scid
+        data_type: uint16
+        description: scid
+        access_type: rw
+      - subindex: 0x3
+        name: apid
+        data_type: uint16
+        description: apid
+        access_type: rw
+      - subindex: 0x4
+        name: vcid
+        data_type: uint8
+        description: vcid
+        access_type: rw
 
   - index: 0x4010
     name: rx_data
