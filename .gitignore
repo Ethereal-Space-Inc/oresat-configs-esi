@@ -47,3 +47,6 @@ dmypy.json
 
 # generated docs
 **/gen/*.rst
+
+# generated wheels
+*.whl
