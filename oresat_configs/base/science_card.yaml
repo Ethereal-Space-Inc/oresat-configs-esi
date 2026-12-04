@@ -1,7 +1,7 @@
 objects:
   - index: 0x4000
     name: instrument_power
-    data_type: bool
+    data_type: uint8
     description: sets if power is given to J10 (Osiris connector)
     access_type: rw
     default: False
@@ -13,28 +13,28 @@ objects:
     subindexes:
       - subindex: 0x1
         name: oxco_power
-        data_type: bool
+        data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
         default: False
 
       - subindex: 0x2
         name: sep_power
-        data_type: bool
+        data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
         default: False
 
       - subindex: 0x3
         name: pico_power
-        data_type: bool
+        data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
         default: False
 
       - subindex: 0x4
         name: lna_power
-        data_type: bool
+        data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
         default: False
