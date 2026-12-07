@@ -39,6 +39,13 @@ objects:
         access_type: rw
         default: False
 
+      - subindex: 0x5
+        name: pico_boot_mode
+        data_type: uint8
+        description: determines if the bootloadin pins on the picozd are raised high or low.
+        access_type: rw
+        default: 1
+
   - index: 0x4002
     name: instrument_current
     data_type: uint16
@@ -54,4 +61,5 @@ tpdos:
       - [powerup, sep_power]
       - [powerup, pico_power]
       - [powerup, lna_power]
+      - [powerup, pico_boot_mode]
     event_timer_ms: 10000
