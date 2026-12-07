@@ -4,7 +4,7 @@ objects:
     data_type: uint8
     description: sets if power is given to J10 (Osiris connector)
     access_type: rw
-    default: False
+    default: 0
 
   - index: 0x4001
     name: powerup
@@ -16,28 +16,28 @@ objects:
         data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
-        default: False
+        default: 0
 
       - subindex: 0x2
         name: sep_power
         data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
-        default: False
+        default: 0
 
       - subindex: 0x3
         name: pico_power
         data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
-        default: False
+        default: 0
 
       - subindex: 0x4
         name: lna_power
         data_type: uint8
         description: sets if power is given to J10 (Osiris connector)
         access_type: rw
-        default: False
+        default: 0
 
       - subindex: 0x5
         name: pico_boot_mode
