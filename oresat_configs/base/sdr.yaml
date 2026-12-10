@@ -85,19 +85,19 @@ objects:
     subindexes:
       - subindex: 0x1
         name: vcc_int_mv
-        data_type: int32
+        data_type: uint16
         description: vcc_int_mv
         access_type: ro
         unit: mV
       - subindex: 0x2
         name: vcc_aux_mv
-        data_type: int32
+        data_type: uint16
         description: vcc_aux_mv
         access_type: ro
         unit: mV
       - subindex: 0x3
         name: vcc_bram_mv
-        data_type: int32
+        data_type: uint16
         description: vcc_bram_mv
         access_type: ro
         unit: mV
@@ -144,7 +144,7 @@ objects:
         access_type: ro
       - subindex: 0x2
         name: idle_packets
-        data_type: uint64
+        data_type: uint32
         description: idle packets
         access_type: ro
       - subindex: 0x3
@@ -154,7 +154,7 @@ objects:
         access_type: ro
       - subindex: 0x4
         name: rx_packets
-        data_type: uint64
+        data_type: uint32
         description: rx_packets
         access_type: ro
       - subindex: 0x5
@@ -164,7 +164,7 @@ objects:
         access_type: ro
       - subindex: 0x6
         name: tx_packets
-        data_type: uint64
+        data_type: uint32
         description: tx_packets
         access_type: ro
       - subindex: 0x7
@@ -284,11 +284,11 @@ objects:
         description: running_status
         access_type: ro
 
-  # - index: 0x4009
-  #   name: tx_speedy_transfer
-  #   data_type: domain
-  #   description: no clue
-  #   access_type: wo
+  - index: 0x4009
+    name: tx_speedy_transfer
+    data_type: domain
+    description: no clue
+    access_type: wo
 
   - index: 0x400A
     name: config_persist
@@ -304,6 +304,90 @@ objects:
     access_type: wo
     default: 1
 
+  - index: 0x400C
+    name: beacon_data
+    data_type: domain
+    description: no clue
+    access_type: wo
+
+  - index: 0x400D
+    name: schedule_data
+    object_type: record
+    description: schedule data
+    subindexes:
+      - subindex: 0x1
+        name: beacon_enable
+        data_type: bool
+        description: beacon enable
+        access_type: rw
+      - subindex: 0x2
+        name: beacon_period_ms
+        data_type: uint32
+        description: beacon period in milisec
+        access_type: rw
+      - subindex: 0x3
+        name: beacon_count
+        data_type: uint16
+        description: beacon count
+        access_type: rw
+      - subindex: 0x4
+        name: data_repeat
+        data_type: uint16
+        description: data repeat per flush
+        access_type: rw
+      - subindex: 0x5
+        name: beacons_sent
+        data_type: uint32
+        description: beacons sent
+        access_type: ro
+      - subindex: 0x6
+        name: data_frames_sent
+        data_type: uint32
+        description: data_frames_sent
+        access_type: rw
+      - subindex: 0x7
+        name: idle_frames_sent
+        data_type: uint32
+        description: idle frames
+        access_type: ro
+      - subindex: 0x8
+        name: data_backlog_frames
+        data_type: uint32
+        description: data backlog frames
+        access_type: rw
+
+  - index: 0x400E
+    name: sdo_block_size
+    data_type: uint8
+    description: sdo_block_size
+    access_type: rw
+
+  - index: 0x400F
+    name: framing
+    object_type: record
+    description: framing
+    subindexes:
+      - subindex: 0x1
+        name: enabled
+        data_type: bool
+        description: enabled
+        access_type: rw
+      - subindex: 0x2
+        name: scid
+        data_type: uint16
+        description: scid
+        access_type: rw
+      - subindex: 0x3
+        name: apid
+        data_type: uint16
+        description: apid
+        access_type: rw
+      - subindex: 0x4
+        name: vcid
+        data_type: uint8
+        description: vcid
+        access_type: rw
+
   - index: 0x4010
     name: rx_data
     data_type: octet_str
@@ -315,3 +399,25 @@ objects:
   #   data_type: domain
   #   description: rx_speedy_transfer
   #   access_type: ro
+
+tpdos:
+  - num: 1
+    fields:
+      - [tx_data_statistics, idle_packets]
+      - [tx_data_statistics, tx_packets]
+
+  - num: 2 # never used, but i'm putting this here so we don't complain about it being missing.
+    fields:
+      - [rx_data_statistics, idle_packets]
+      - [rx_data_statistics, rx_packets]
+
+  - num: 3
+    fields:
+      - [sensor_data, temperature_die]
+      - [sensor_data, temperature_board]
+
+  - num: 4
+    fields:
+      - [sensor_data, vcc_int_mv]
+      - [sensor_data, vcc_aux_mv]
+      - [sensor_data, vcc_bram_mv]

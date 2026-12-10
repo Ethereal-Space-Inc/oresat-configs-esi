@@ -321,6 +321,13 @@ objects:
         default: 1000
         unit: ms
 
+      - subindex: 0x1f
+        name: scid
+        data_type: uint16
+        description: USLP spacecraft identifier
+        access_type: ro
+        default: 20307 # OS in ascii
+
   - index: 0x4009
     name: opd
     object_type: record
@@ -915,7 +922,7 @@ objects:
         name: active
         data_type: bool
         description: is the gps recording active?
-        default: false
+        default: true
       - subindex: 0x5
         name: active_timeout
         data_type: uint32
@@ -958,6 +965,11 @@ objects:
         data_type: uint8
         description: current status of the sband radio
         access_type: ro
+      - subindex: 0x5
+        name: reset
+        data_type: bool
+        description: write anything to this index to reset the sband
+        access_type: wo
 
   - index: 0x4120
     name: payload_ctrl
@@ -982,6 +994,11 @@ objects:
         description: the file to send to the OSIRIS instrument if the instrument exists.
         access_type: rw
         default: ""
+      - subindex: 0x4
+        name: downlink_now
+        data_type: bool
+        description: Write any value to this index to begin the automated sdr downlink.
+        access_type: wo
 
 
 tpdos:
@@ -1062,3 +1079,6 @@ fram:
   - [edl, cfdp_seq_num]
   - [payload_ctrl, enabled]
   - [payload_ctrl, state]
+  - [beacon, leop]
+  - [edl, scid]
+  - [mdb, active]
