@@ -85,19 +85,19 @@ objects:
     subindexes:
       - subindex: 0x1
         name: vcc_int_mv
-        data_type: int32
+        data_type: uint16
         description: vcc_int_mv
         access_type: ro
         unit: mV
       - subindex: 0x2
         name: vcc_aux_mv
-        data_type: int32
+        data_type: uint16
         description: vcc_aux_mv
         access_type: ro
         unit: mV
       - subindex: 0x3
         name: vcc_bram_mv
-        data_type: int32
+        data_type: uint16
         description: vcc_bram_mv
         access_type: ro
         unit: mV
