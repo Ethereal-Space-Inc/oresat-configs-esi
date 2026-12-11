@@ -11,7 +11,7 @@ from importlib.metadata import PackageNotFoundError, version
 from types import ModuleType
 from typing import Self
 
-from . import oresat0, oresat0_5, oresat1
+from . import beecon, oresat0, oresat0_5, oresat1, osiris_b1, osiris_c, osiris_d, prism, sentinel
 
 __all__ = [
     "Mission",
@@ -34,12 +34,17 @@ class MissionConsts:
     paths: InitVar[ModuleType]
     cards: abc.Traversable = field(init=False)
     beacon: abc.Traversable = field(init=False)
+    leop_beacon: abc.Traversable = field(init=False)
     overlays: dict[str, abc.Traversable] = field(default_factory=dict, init=False)
 
     def __post_init__(self, paths: ModuleType) -> None:
         base = resources.files(paths)
         object.__setattr__(self, "cards", base / "cards.csv")
         object.__setattr__(self, "beacon", base / "beacon.yaml")
+        if self.id > 100:
+            object.__setattr__(self, "leop_beacon", base / "leop_beacon.yaml")
+        else:
+            object.__setattr__(self, "leop_beacon", base / "beacon.yaml")
         for path in base.iterdir():
             if path.name.endswith("_overlay.yaml"):
                 card = path.name.rsplit(sep="_", maxsplit=1)[0]
@@ -53,9 +58,17 @@ class Mission(MissionConsts, Enum):
     ORESAT0 = 1, "0", oresat0
     ORESAT0_5 = 2, "0.5", oresat0_5
     ORESAT1 = 3, "1", oresat1
+    SENTINEL = 100, "sentinel", sentinel
+    OSIRIS_B1 = 101, "osiris_b1", osiris_b1
+    PRISM = 102, "prism", prism
+    BEECON = 103, "beecon", beecon
+    OSIRIS_C = 104, "osiris_c", osiris_c
+    OSIRIS_D = 105, "osiris_d", osiris_d
 
     def __str__(self) -> str:
-        return "OreSat" + self.arg
+        if self.id < 100:
+            return "OreSat" + self.arg
+        return self.arg
 
     def filename(self) -> str:
         """Return a string safe to use in filenames and other restricted settings.
@@ -66,8 +79,8 @@ class Mission(MissionConsts, Enum):
 
     @classmethod
     def default(cls) -> Self:
-        """Return the currently active Mission."""
-        return cls.ORESAT1
+        """Returns the currently active mission"""
+        return cls.OSIRIS_B1
 
     @classmethod
     def from_string(cls, val: str) -> Self:
